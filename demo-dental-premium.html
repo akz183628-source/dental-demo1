@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DentalPro — Премиум стоматология | Демо сайт</title>
+<meta name="description" content="Заманауи стоматологиялық клиника. Имплантация, ортодонтия, эстетика. Ауырсынусыз емдеу, тәжірибелі дәрігерлер.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#060608;--bg2:#0c0c10;--bg3:#141418;--bg4:#1c1c22;
+--accent:#c8a97e;--accent2:#dfc4a0;--accent3:#a88a5e;
+--teal:#5ec4b6;--teal2:#3da89a;
+--text:#f0ede8;--text2:#a8a4a0;--text3:#68645f;
+--glass:rgba(255,255,255,.03);--glass2:rgba(255,255,255,.06);--glass3:rgba(255,255,255,.1);
+--border:rgba(255,255,255,.06);--border2:rgba(255,255,255,.12);
+--r:20px;--r-sm:12px;--r-xs:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7;font-weight:300}
+h1,h2,h3,h4,.serif{font-family:'Cormorant Garamond',serif}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent3);border-radius:3px}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* === LOADER === */
+.loader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;transition:opacity .8s cubic-bezier(.4,0,.2,1),visibility .8s}
+.loader.done{opacity:0;visibility:hidden}
+.loader-line{width:120px;height:1px;background:var(--bg4);position:relative;overflow:hidden;border-radius:1px}
+.loader-line::after{content:'';position:absolute;left:0;top:0;height:100%;width:40%;background:var(--accent);animation:load 1.2s ease infinite}
+@keyframes load{0%{left:-40%}100%{left:100%}}
+.loader-text{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--text3);letter-spacing:6px;text-transform:uppercase}
+
+/* === CURSOR === */
+.cursor{width:20px;height:20px;border:1px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform .15s,opacity .3s;mix-blend-mode:difference}
+@media(max-width:768px){.cursor{display:none}}
+
+/* === NAV === */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 2.5rem;transition:all .4s}
+nav.scrolled{background:rgba(6,6,8,.9);backdrop-filter:blur(30px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:.6rem}
+.logo-mark{width:36px;height:36px;border:1.5px solid var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--accent);font-weight:600;transform:rotate(-5deg);transition:transform .3s}
+.logo:hover .logo-mark{transform:rotate(0)}
+.logo-text{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;letter-spacing:1px}
+.logo-text span{color:var(--accent)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.82rem;color:var(--text2);letter-spacing:1.5px;text-transform:uppercase;font-weight:400;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-phone{display:flex;align-items:center;gap:.8rem;color:var(--text2);font-size:.85rem;transition:color .3s}
+.nav-phone:hover{color:var(--accent)}
+.nav-phone .ring{width:32px;height:32px;border:1px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;animation:ringPulse 3s infinite}
+@keyframes ringPulse{0%,100%{box-shadow:0 0 0 0 rgba(200,169,126,.3)}50%{box-shadow:0 0 0 8px rgba(200,169,126,0)}}
+.burger{display:none;background:none;border:none;cursor:pointer;width:30px;height:20px;position:relative}
+.burger span{display:block;width:100%;height:1.5px;background:var(--text);position:absolute;transition:all .3s}
+.burger span:nth-child(1){top:0}
+.burger span:nth-child(2){top:50%;transform:translateY(-50%)}
+.burger span:nth-child(3){bottom:0}
+
+/* === MOBILE MENU === */
+.mob-menu{position:fixed;inset:0;background:var(--bg);z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;visibility:hidden;transition:all .4s}
+.mob-menu.open{opacity:1;visibility:visible}
+.mob-menu a{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--text);transition:color .3s}
+.mob-menu a:hover{color:var(--accent)}
+.mob-close{position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:var(--text);font-size:2rem;cursor:pointer}
+
+/* === HERO === */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:8rem 2.5rem 5rem;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.15}
+.orb-1{width:600px;height:600px;background:var(--accent);top:-15%;right:-10%;animation:orb1 12s ease-in-out infinite}
+.orb-2{width:400px;height:400px;background:var(--teal);bottom:-10%;left:-5%;animation:orb2 10s ease-in-out infinite}
+.orb-3{width:300px;height:300px;background:var(--accent);top:40%;left:30%;animation:orb3 14s ease-in-out infinite}
+@keyframes orb1{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,30px)}}
+@keyframes orb2{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
+@keyframes orb3{0%,100%{transform:translate(0,0)scale(1)}50%{transform:translate(-20px,20px)scale(1.1)}}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:.3}
+.hero-inner{max-width:1300px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--border2);padding:.4rem 1.2rem;border-radius:50px;font-size:.75rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:2rem;backdrop-filter:blur(10px);background:var(--glass)}
+.hero-tag .pulse{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero h1{font-size:clamp(3rem,6vw,5.5rem);line-height:1.1;font-weight:400;margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:1.15rem;color:var(--text2);max-width:520px;margin-bottom:2.5rem;line-height:1.9;font-weight:300}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn{padding:1rem 2.2rem;border-radius:60px;font-size:.88rem;font-weight:500;letter-spacing:.5px;transition:all .4s;cursor:pointer;display:inline-flex;align-items:center;gap:.6rem;border:none;font-family:'Outfit',sans-serif}
+.btn-gold{background:linear-gradient(135deg,var(--accent),var(--accent3));color:var(--bg);box-shadow:0 4px 25px rgba(200,169,126,.2)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(200,169,126,.3)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.hero-right{position:relative}
+.hero-showcase{background:var(--glass2);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;position:relative}
+.showcase-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.showcase-badge{background:var(--glass3);border-radius:50px;padding:.3rem .8rem;font-size:.7rem;color:var(--teal);letter-spacing:1px;text-transform:uppercase}
+.showcase-rating{display:flex;align-items:center;gap:.4rem;color:var(--accent);font-size:.9rem}
+.showcase-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
+.sh-stat{text-align:center;padding:1rem .5rem;background:var(--glass);border-radius:var(--r-sm);border:1px solid var(--border)}
+.sh-stat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--accent);display:block;line-height:1}
+.sh-stat-label{font-size:.7rem;color:var(--text3);margin-top:.4rem;text-transform:uppercase;letter-spacing:1px}
+.showcase-features{display:flex;flex-direction:column;gap:.6rem}
+.sh-feat{display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;background:var(--glass);border-radius:var(--r-xs);border:1px solid var(--border);font-size:.85rem;color:var(--text2);transition:border-color .3s}
+.sh-feat:hover{border-color:var(--accent3)}
+.sh-feat-icon{width:32px;height:32px;background:linear-gradient(135deg,rgba(200,169,126,.12),rgba(200,169,126,.04));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.float-card{position:absolute;background:var(--glass2);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--r-sm);padding:.8rem 1.2rem;animation:floatCard 5s ease-in-out infinite}
+.fc-1{top:-15px;right:-25px;animation-delay:0s}
+.fc-2{bottom:-10px;left:-30px;animation-delay:1.5s}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fc-inner{display:flex;align-items:center;gap:.6rem}
+.fc-dot{width:8px;height:8px;border-radius:50%}
+.fc-text{font-size:.75rem;color:var(--text2)}
+.fc-num{font-size:.85rem;font-weight:600;color:var(--accent)}
+
+/* === MARQUEE === */
+.marquee{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 0;overflow:hidden;background:var(--bg2)}
+.marquee-track{display:flex;animation:scroll 30s linear infinite;width:max-content}
+.marquee-item{display:flex;align-items:center;gap:.8rem;padding:0 2.5rem;white-space:nowrap;font-size:.85rem;color:var(--text3);text-transform:uppercase;letter-spacing:3px}
+.marquee-item .diamond{color:var(--accent);font-size:.6rem}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* === SERVICES === */
+.services{padding:7rem 2.5rem;background:var(--bg)}
+.s-header{max-width:1300px;margin:0 auto 4rem;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.s-header-left{max-width:600px}
+.tag{font-size:.7rem;text-transform:uppercase;letter-spacing:4px;color:var(--accent);margin-bottom:1rem;display:block;font-family:'Outfit',sans-serif;font-weight:500}
+.s-title{font-size:clamp(2.2rem,4vw,3.5rem);font-weight:400;line-height:1.2}
+.s-header-right{color:var(--text3);max-width:350px;font-size:.95rem;line-height:1.8}
+.srv-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.srv-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);padding:2.2rem;position:relative;overflow:hidden;transition:all .5s;cursor:default}
+.srv-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,169,126,.06),transparent);opacity:0;transition:opacity .5s}
+.srv-card:hover{border-color:var(--accent3);transform:translateY(-4px)}
+.srv-card:hover::before{opacity:1}
+.srv-num{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--glass3);position:absolute;top:1rem;right:1.5rem;font-weight:300;line-height:1}
+.srv-icon{font-size:2rem;margin-bottom:1.5rem;display:block}
+.srv-card h3{font-size:1.3rem;font-weight:500;margin-bottom:.6rem;position:relative}
+.srv-card p{font-size:.88rem;color:var(--text2);line-height:1.7;position:relative}
+.srv-tag{margin-top:1.2rem;display:inline-block;font-size:.72rem;padding:.25rem .8rem;border:1px solid var(--border2);border-radius:50px;color:var(--teal);letter-spacing:1px;text-transform:uppercase;position:relative}
+
+/* === STAFF === */
+.staff{padding:7rem 2.5rem;background:var(--bg2)}
+.staff-header{max-width:1300px;margin:0 auto 4rem;text-align:center}
+.staff-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.staff-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:all .5s;position:relative}
+.staff-card:hover{border-color:var(--accent3);transform:translateY(-5px)}
+.staff-photo{height:280px;background:linear-gradient(135deg,var(--bg3),var(--bg4));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.staff-photo::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,var(--bg2));z-index:1}
+.staff-avatar{width:100px;height:100px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:var(--glass2);position:relative;z-index:2}
+.staff-info{padding:1.5rem}
+.staff-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:500;margin-bottom:.2rem}
+.staff-role{font-size:.78rem;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.8rem}
+.staff-exp{font-size:.82rem;color:var(--text3);display:flex;align-items:center;gap:.4rem}
+.staff-exp::before{content:'';width:12px;height:1px;background:var(--accent)}
+
+/* === PRICES === */
+.prices{padding:7rem 2.5rem;background:var(--bg)}
+.prices-header{max-width:1300px;margin:0 auto 4rem;text-align:center}
+.price-tabs{max-width:1300px;margin:0 auto;display:flex;flex-direction:column;gap:0}
+.price-category{border:1px solid var(--border);border-radius:var(--r);margin-bottom:1rem;overflow:hidden;transition:border-color .3s}
+.price-category:hover{border-color:var(--border2)}
+.price-cat-header{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 2rem;cursor:pointer;background:var(--glass);transition:background .3s}
+.price-cat-header:hover{background:var(--glass2)}
+.price-cat-left{display:flex;align-items:center;gap:1rem}
+.price-cat-icon{width:44px;height:44px;background:linear-gradient(135deg,rgba(200,169,126,.12),rgba(200,169,126,.04));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.price-cat-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500}
+.price-cat-count{font-size:.75rem;color:var(--text3)}
+.price-cat-arrow{font-size:1.2rem;color:var(--text3);transition:transform .3s}
+.price-category.open .price-cat-arrow{transform:rotate(180deg)}
+.price-items{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}
+.price-category.open .price-items{max-height:1000px}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;border-top:1px solid var(--border);transition:background .2s}
+.price-row:hover{background:var(--glass)}
+.price-name{font-size:.9rem;color:var(--text2)}
+.price-val{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--accent);font-weight:600;white-space:nowrap}
+
+/* === REVIEWS === */
+.reviews{padding:7rem 2.5rem;background:var(--bg2)}
+.reviews-header{max-width:1300px;margin:0 auto 4rem;text-align:center}
+.reviews-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.rev-card{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);padding:2rem;transition:all .4s;position:relative}
+.rev-card:hover{border-color:var(--accent3);transform:translateY(-3px)}
+.rev-stars{color:var(--accent);letter-spacing:3px;margin-bottom:1rem;font-size:1rem}
+.rev-text{font-size:.92rem;color:var(--text2);line-height:1.8;margin-bottom:1.2rem;font-style:italic}
+.rev-author{display:flex;align-items:center;gap:.8rem}
+.rev-ava{width:36px;height:36px;background:linear-gradient(135deg,var(--accent3),var(--teal2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--bg);font-weight:600}
+.rev-info .rev-name{font-size:.85rem;font-weight:500}
+.rev-info .rev-date{font-size:.72rem;color:var(--text3)}
+
+/* === MAP === */
+.map-section{padding:7rem 2.5rem;background:var(--bg)}
+.map-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr;gap:1.5rem;align-items:stretch}
+.map-info{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);padding:2.5rem;display:flex;flex-direction:column;justify-content:center;gap:2rem}
+.map-info h2{font-size:2rem;font-weight:400}
+.map-detail{display:flex;gap:1.2rem;align-items:center}
+.map-icon{width:48px;height:48px;background:linear-gradient(135deg,rgba(200,169,126,.12),rgba(200,169,126,.04));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.map-text h4{font-size:.92rem;font-family:'Outfit',sans-serif;font-weight:500;margin-bottom:.1rem}
+.map-text p{font-size:.85rem;color:var(--text2)}
+.map-text a{color:var(--accent);transition:color .3s}
+.map-frame{border-radius:var(--r);overflow:hidden;border:1px solid var(--border);min-height:400px}
+.map-frame iframe{width:100%;height:100%;min-height:400px;border:0;filter:grayscale(.6)brightness(.75)contrast(1.15)saturate(.8)}
+
+/* === CTA === */
+.cta{padding:7rem 2.5rem;background:var(--bg2);position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:50%;left:50%;width:800px;height:800px;background:radial-gradient(circle,rgba(200,169,126,.06),transparent 60%);transform:translate(-50%,-50%);border-radius:50%}
+.cta-inner{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.cta h2{font-size:clamp(2.5rem,5vw,4rem);font-weight:400;margin-bottom:1.5rem;line-height:1.2}
+.cta h2 em{color:var(--accent);font-style:italic}
+.cta p{color:var(--text2);font-size:1.1rem;margin-bottom:2.5rem;line-height:1.8}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* === FOOTER === */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:4rem 2.5rem 2rem}
+.footer-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand p{color:var(--text3);font-size:.85rem;margin-top:1rem;line-height:1.8;max-width:300px}
+.footer-col h4{font-size:.72rem;text-transform:uppercase;letter-spacing:3px;color:var(--text3);margin-bottom:1.2rem;font-family:'Outfit',sans-serif;font-weight:500}
+.footer-col a{display:block;font-size:.88rem;color:var(--text2);margin-bottom:.6rem;transition:color .3s}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{max-width:1300px;margin:0 auto;padding-top:2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--text3);flex-wrap:wrap;gap:1rem}
+
+/* === WHATSAPP === */
+.wa{position:fixed;bottom:2rem;right:2rem;z-index:999;display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.wa-btn{width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.3);transition:all .3s;position:relative}
+.wa-btn:hover{transform:scale(1.08);box-shadow:0 8px 30px rgba(37,211,102,.4)}
+.wa-btn svg{width:28px;height:28px;fill:#fff}
+.wa-btn::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(37,211,102,.3);animation:waPulse 2s infinite}
+@keyframes waPulse{0%{transform:scale(1);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.wa-label{background:var(--glass2);backdrop-filter:blur(20px);border:1px solid var(--border);padding:.5rem 1rem;border-radius:var(--r-xs);font-size:.82rem;color:var(--text);white-space:nowrap;opacity:0;transform:translateX(10px);transition:all .3s}
+.wa:hover .wa-label{opacity:1;transform:translateX(0)}
+
+/* === ANIMATIONS === */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* === RESPONSIVE === */
+@media(max-width:1024px){
+.hero-inner{grid-template-columns:1fr}
+.hero-right{display:none}
+.srv-grid{grid-template-columns:repeat(2,1fr)}
+.staff-grid{grid-template-columns:repeat(2,1fr)}
+.reviews-grid{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+nav{padding:1rem 1.5rem}
+.nav-links,.nav-phone{display:none}
+.burger{display:block}
+section,.hero,.services,.staff,.prices,.reviews,.cta,.map-section{padding:4rem 1.2rem}
+.hero h1{font-size:2.5rem}
+.srv-grid,.reviews-grid{grid-template-columns:1fr}
+.staff-grid{grid-template-columns:1fr 1fr}
+.map-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+.s-header{flex-direction:column;align-items:flex-start}
+.wa-label{display:none}
+.float-card{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+<div class="loader-text">DentalPro</div>
+<div class="loader-line"></div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+<button class="mob-close" onclick="toggleMob()">×</button>
+<a href="#services" onclick="toggleMob()">Қызметтер</a>
+<a href="#staff" onclick="toggleMob()">Дәрігерлер</a>
+<a href="#prices" onclick="toggleMob()">Бағалар</a>
+<a href="#reviews" onclick="toggleMob()">Пікірлер</a>
+<a href="#contact" onclick="toggleMob()">Байланыс</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+<div class="nav-inner">
+<a href="#" class="logo">
+<div class="logo-mark">D</div>
+<div class="logo-text">Dental<span>Pro</span></div>
+</a>
+<ul class="nav-links">
+<li><a href="#services">Қызметтер</a></li>
+<li><a href="#staff">Дәрігерлер</a></li>
+<li><a href="#prices">Бағалар</a></li>
+<li><a href="#reviews">Пікірлер</a></li>
+<li><a href="#contact">Байланыс</a></li>
+</ul>
+<a href="tel:+77001234567" class="nav-phone">
+<span class="ring">📞</span>
+<span>+7 700 123 45 67</span>
+</a>
+<button class="burger" onclick="toggleMob()">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-bg">
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="hero-grid-bg"></div>
+</div>
+<div class="hero-inner">
+<div>
+<div class="hero-tag"><span class="pulse"></span> Қазір жұмыс жасайды</div>
+<h1>Сіздің <em>жарқын</em> күлкіңіз біздің өнер</h1>
+<p class="hero-sub">Заманауи жабдық, тәжірибелі дәрігерлер, жылы қарым-қатынас. Әр пациентке жеке тәсіл — ауырсынусыз емдеу кепілдігімен.</p>
+<div class="hero-actions">
+<a href="https://wa.me/77001234567?text=Сәлем!%20Жазылғым%20келеді" class="btn btn-gold">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+WhatsApp жазу
+</a>
+<a href="tel:+77001234567" class="btn btn-outline">📞 Қоңырау шалу</a>
+</div>
+</div>
+<div class="hero-right">
+<div class="hero-showcase">
+<div class="showcase-top">
+<span class="showcase-badge">★ Премиум клиника</span>
+<span class="showcase-rating">★ 4.8 <small style="color:var(--text3);font-size:.75rem">/ 250+ пікір</small></span>
+</div>
+<div class="showcase-stats">
+<div class="sh-stat"><span class="sh-stat-num">10+</span><span class="sh-stat-label">Жыл тәжірибе</span></div>
+<div class="sh-stat"><span class="sh-stat-num">8K+</span><span class="sh-stat-label">Пациент</span></div>
+<div class="sh-stat"><span class="sh-stat-num">99%</span><span class="sh-stat-label">Қанағат</span></div>
+</div>
+<div class="showcase-features">
+<div class="sh-feat"><span class="sh-feat-icon">💳</span> Kaspi Red рассрочка 0%</div>
+<div class="sh-feat"><span class="sh-feat-icon">🕐</span> Дс-Сб: 09:00 — 21:00</div>
+<div class="sh-feat"><span class="sh-feat-icon">📍</span> Астана, Орталық аудан</div>
+</div>
+</div>
+<div class="float-card fc-1">
+<div class="fc-inner"><div class="fc-dot" style="background:var(--teal)"></div><div><div class="fc-text">Бүгін жазылды</div><div class="fc-num">+12 пациент</div></div></div>
+</div>
+<div class="float-card fc-2">
+<div class="fc-inner"><div class="fc-dot" style="background:var(--accent)"></div><div><div class="fc-text">Рейтинг</div><div class="fc-num">★ 4.8 / 5.0</div></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+<div class="marquee-track">
+<span class="marquee-item"><span class="diamond">◆</span> Имплантация</span>
+<span class="marquee-item"><span class="diamond">◆</span> Ортодонтия</span>
+<span class="marquee-item"><span class="diamond">◆</span> Эстетика</span>
+<span class="marquee-item"><span class="diamond">◆</span> Балалар стоматологиясы</span>
+<span class="marquee-item"><span class="diamond">◆</span> Хирургия</span>
+<span class="marquee-item"><span class="diamond">◆</span> Тіс тазалау</span>
+<span class="marquee-item"><span class="diamond">◆</span> Протездеу</span>
+<span class="marquee-item"><span class="diamond">◆</span> 3D диагностика</span>
+<span class="marquee-item"><span class="diamond">◆</span> Имплантация</span>
+<span class="marquee-item"><span class="diamond">◆</span> Ортодонтия</span>
+<span class="marquee-item"><span class="diamond">◆</span> Эстетика</span>
+<span class="marquee-item"><span class="diamond">◆</span> Балалар стоматологиясы</span>
+<span class="marquee-item"><span class="diamond">◆</span> Хирургия</span>
+<span class="marquee-item"><span class="diamond">◆</span> Тіс тазалау</span>
+<span class="marquee-item"><span class="diamond">◆</span> Протездеу</span>
+<span class="marquee-item"><span class="diamond">◆</span> 3D диагностика</span>
+</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+<div class="s-header">
+<div class="s-header-left reveal">
+<span class="tag">Қызметтер</span>
+<h2 class="s-title">Кәсіби стоматологиялық қызметтер</h2>
+</div>
+<div class="s-header-right reveal reveal-delay-1">Заманауи жабдық пен тәжірибелі дәрігерлер — сіздің сау тістеріңіз үшін бар күшімізді саламыз.</div>
+</div>
+<div class="srv-grid">
+<div class="srv-card reveal">
+<span class="srv-num">01</span><span class="srv-icon">🦷</span>
+<h3>Терапиялық емдеу</h3>
+<p>Кариес, пульпит, периодонтит емдеу. Заманауи пломба материалдары, ауырсынусыз анестезия.</p>
+<span class="srv-tag">Ең танымал</span>
+</div>
+<div class="srv-card reveal reveal-delay-1">
+<span class="srv-num">02</span><span class="srv-icon">🔩</span>
+<h3>Имплантация</h3>
+<p>Корея, Швейцария импланттары. 3D жоспарлау. Өмірлік кепілдік.</p>
+<span class="srv-tag">Өмірлік кепілдік</span>
+</div>
+<div class="srv-card reveal reveal-delay-2">
+<span class="srv-num">03</span><span class="srv-icon">😁</span>
+<h3>Ортодонтия</h3>
+<p>Брекет жүйелері, элайнерлер. Балалар мен ересектерге. Тегін кеңес.</p>
+<span class="srv-tag">Рассрочка 0%</span>
+</div>
+<div class="srv-card reveal">
+<span class="srv-num">04</span><span class="srv-icon">👶</span>
+<h3>Балалар стоматологиясы</h3>
+<p>Қорқынышсыз, жылы қарым-қатынаспен. Арнайы тәсіл — бала күліп қайтады.</p>
+<span class="srv-tag">Балаларға арнайы</span>
+</div>
+<div class="srv-card reveal reveal-delay-1">
+<span class="srv-num">05</span><span class="srv-icon">✨</span>
+<h3>Эстетика & Виниерлер</h3>
+<p>Тіс ағарту, виниерлер, реставрация. Голливуд күлкісін сыйлаймыз.</p>
+<span class="srv-tag">Премиум</span>
+</div>
+<div class="srv-card reveal reveal-delay-2">
+<span class="srv-num">06</span><span class="srv-icon">🔬</span>
+<h3>3D Диагностика</h3>
+<p>КТ, панорамалық снимок, прицельді рентген. Нақты диагноз — сапалы емдеу.</p>
+<span class="srv-tag">Заманауи жабдық</span>
+</div>
+</div>
+</section>
+
+<!-- STAFF -->
+<section class="staff" id="staff">
+<div class="staff-header reveal">
+<span class="tag">Дәрігерлер</span>
+<h2 class="s-title">Біздің команда</h2>
+<p style="color:var(--text2);margin-top:1rem;max-width:500px;margin-left:auto;margin-right:auto">Тәжірибелі, кәсіби, адамгершілігі жоғары дәрігерлер сізге көмектесуге дайын</p>
+</div>
+<div class="staff-grid">
+<div class="staff-card reveal">
+<div class="staff-photo"><div class="staff-avatar">👨‍⚕️</div></div>
+<div class="staff-info">
+<div class="staff-name">Берік Асанов</div>
+<div class="staff-role">Бас дәрігер · Хирург</div>
+<div class="staff-exp">12 жыл тәжірибе</div>
+</div>
+</div>
+<div class="staff-card reveal reveal-delay-1">
+<div class="staff-photo"><div class="staff-avatar">👩‍⚕️</div></div>
+<div class="staff-info">
+<div class="staff-name">Дамира Ермекова</div>
+<div class="staff-role">Терапевт · Эндодонтист</div>
+<div class="staff-exp">8 жыл тәжірибе</div>
+</div>
+</div>
+<div class="staff-card reveal reveal-delay-2">
+<div class="staff-photo"><div class="staff-avatar">👨‍⚕️</div></div>
+<div class="staff-info">
+<div class="staff-name">Арман Қалиев</div>
+<div class="staff-role">Ортодонт</div>
+<div class="staff-exp">6 жыл тәжірибе</div>
+</div>
+</div>
+<div class="staff-card reveal reveal-delay-3">
+<div class="staff-photo"><div class="staff-avatar">👩‍⚕️</div></div>
+<div class="staff-info">
+<div class="staff-name">Айгүл Сәрсенова</div>
+<div class="staff-role">Балалар стоматологы</div>
+<div class="staff-exp">5 жыл тәжірибе</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRICES -->
+<section class="prices" id="prices">
+<div class="prices-header reveal">
+<span class="tag">Бағалар</span>
+<h2 class="s-title">Ашық бағалар — жасырын төлемсіз</h2>
+<p style="color:var(--text2);margin-top:1rem;max-width:500px;margin-left:auto;margin-right:auto">Kaspi Red рассрочка 0% қолжетімді. Бірінші кеңес — тегін.</p>
+</div>
+<div class="price-tabs">
+<div class="price-category open" onclick="togglePrice(this)">
+<div class="price-cat-header">
+<div class="price-cat-left"><span class="price-cat-icon">🦷</span><div><div class="price-cat-title">Терапия — тіс емдеу</div><div class="price-cat-count">6 қызмет</div></div></div>
+<span class="price-cat-arrow">▾</span>
+</div>
+<div class="price-items">
+<div class="price-row"><span class="price-name">Кеңес (консультация)</span><span class="price-val">Тегін</span></div>
+<div class="price-row"><span class="price-name">Кариес емдеу (жеңіл)</span><span class="price-val">12 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Кариес емдеу (орташа)</span><span class="price-val">18 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Пульпит емдеу (1 канал)</span><span class="price-val">25 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Пульпит емдеу (3 канал)</span><span class="price-val">45 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Пломба қою (фотополимер)</span><span class="price-val">15 000 ₸</span></div>
+</div>
+</div>
+<div class="price-category" onclick="togglePrice(this)">
+<div class="price-cat-header">
+<div class="price-cat-left"><span class="price-cat-icon">🔩</span><div><div class="price-cat-title">Имплантация</div><div class="price-cat-count">4 қызмет</div></div></div>
+<span class="price-cat-arrow">▾</span>
+</div>
+<div class="price-items">
+<div class="price-row"><span class="price-name">Имплант (Корея — Megagen)</span><span class="price-val">120 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Имплант (Швейцария — Straumann)</span><span class="price-val">250 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Коронка металлокерамика</span><span class="price-val">45 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Коронка цирконий</span><span class="price-val">80 000 ₸</span></div>
+</div>
+</div>
+<div class="price-category" onclick="togglePrice(this)">
+<div class="price-cat-header">
+<div class="price-cat-left"><span class="price-cat-icon">😁</span><div><div class="price-cat-title">Ортодонтия</div><div class="price-cat-count">4 қызмет</div></div></div>
+<span class="price-cat-arrow">▾</span>
+</div>
+<div class="price-items">
+<div class="price-row"><span class="price-name">Металл брекеттер (1 жақ)</span><span class="price-val">80 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Керамикалық брекеттер (1 жақ)</span><span class="price-val">120 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Элайнерлер (толық курс)</span><span class="price-val">450 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Ретейнер орнату</span><span class="price-val">25 000 ₸</span></div>
+</div>
+</div>
+<div class="price-category" onclick="togglePrice(this)">
+<div class="price-cat-header">
+<div class="price-cat-left"><span class="price-cat-icon">✨</span><div><div class="price-cat-title">Эстетика & Гигиена</div><div class="price-cat-count">5 қызмет</div></div></div>
+<span class="price-cat-arrow">▾</span>
+</div>
+<div class="price-items">
+<div class="price-row"><span class="price-name">Проф. тіс тазалау (Air Flow + ультрадыбыс)</span><span class="price-val">12 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Тіс ағарту (ZOOM)</span><span class="price-val">45 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Виниер (1 тіс)</span><span class="price-val">70 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Эстетикалық реставрация</span><span class="price-val">25 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Фторлау</span><span class="price-val">5 000 ₸</span></div>
+</div>
+</div>
+<div class="price-category" onclick="togglePrice(this)">
+<div class="price-cat-header">
+<div class="price-cat-left"><span class="price-cat-icon">🔬</span><div><div class="price-cat-title">Хирургия & Диагностика</div><div class="price-cat-count">5 қызмет</div></div></div>
+<span class="price-cat-arrow">▾</span>
+</div>
+<div class="price-items">
+<div class="price-row"><span class="price-name">Тіс жұлу (қарапайым)</span><span class="price-val">8 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Тіс жұлу (күрделі)</span><span class="price-val">15 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Сегізінші тіс жұлу</span><span class="price-val">25 000 ₸</span></div>
+<div class="price-row"><span class="price-name">КТ (компьютерлік томография)</span><span class="price-val">8 000 ₸</span></div>
+<div class="price-row"><span class="price-name">Прицельді рентген</span><span class="price-val">2 000 ₸</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+<div class="reviews-header reveal">
+<span class="tag">Пікірлер</span>
+<h2 class="s-title">Пациенттеріміз не дейді?</h2>
+</div>
+<div class="reviews-grid">
+<div class="rev-card reveal">
+<div class="rev-stars">★★★★★</div>
+<p class="rev-text">"Керемет клиника! Дәрігерлер өте мейірімді және кәсіби. Барлығын түсіндіріп, бәрін ауырсынусыз жасады. Ұсынамын!"</p>
+<div class="rev-author"><div class="rev-ava">А</div><div class="rev-info"><div class="rev-name">Айнұр К.</div><div class="rev-date">2GIS · 2024</div></div></div>
+</div>
+<div class="rev-card reveal reveal-delay-1">
+<div class="rev-stars">★★★★★</div>
+<p class="rev-text">"Балаларымды осы жерге алып келемін — қорқытпай, ойнатып емдейді. Балам күліп қайтады. Айгүл доктордан Алла разы болсын!"</p>
+<div class="rev-author"><div class="rev-ava">М</div><div class="rev-info"><div class="rev-name">Мадина Т.</div><div class="rev-date">2GIS · 2024</div></div></div>
+</div>
+<div class="rev-card reveal reveal-delay-2">
+<div class="rev-stars">★★★★★</div>
+<p class="rev-text">"Имплантация жасаттым — бәрі тамаша! Басқа клиниканың бағасымен салыстырсам, мұнда сапа/баға арақатынасы ең жақсы."</p>
+<div class="rev-author"><div class="rev-ava">Е</div><div class="rev-info"><div class="rev-name">Ерлан Б.</div><div class="rev-date">2GIS · 2025</div></div></div>
+</div>
+</div>
+</section>
+
+<!-- MAP -->
+<section class="map-section" id="contact">
+<div class="reveal" style="max-width:1300px;margin:0 auto 3rem;text-align:center">
+<span class="tag">Байланыс</span>
+<h2 class="s-title">Бізді табыңыз</h2>
+</div>
+<div class="map-grid">
+<div class="map-info reveal">
+<h2 style="font-family:'Cormorant Garamond',serif">Dental<span style="color:var(--accent)">Pro</span></h2>
+<div class="map-detail"><span class="map-icon">📍</span><div class="map-text"><h4>Мекенжай</h4><p>Астана, Орталық аудан</p></div></div>
+<div class="map-detail"><span class="map-icon">📞</span><div class="map-text"><h4>Телефон</h4><p><a href="tel:+77001234567">+7 700 123 45 67</a></p></div></div>
+<div class="map-detail"><span class="map-icon">💬</span><div class="map-text"><h4>WhatsApp</h4><p><a href="https://wa.me/77001234567">Жазу →</a></p></div></div>
+<div class="map-detail"><span class="map-icon">🕐</span><div class="map-text"><h4>Жұмыс уақыты</h4><p>Дс-Сб: 09:00 — 21:00</p></div></div>
+<div class="map-detail"><span class="map-icon">💳</span><div class="map-text"><h4>Төлем</h4><p>Kaspi Red · Kaspi QR · Нақты</p></div></div>
+<a href="https://wa.me/77001234567?text=Сәлем!%20Жазылғым%20келеді" class="btn btn-gold" style="margin-top:.5rem;align-self:flex-start">WhatsApp арқылы жазылу</a>
+</div>
+<div class="map-frame reveal reveal-delay-1">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d80000!2d71.4167!3d51.15!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x424580c47db54609%3A0x97f9148e8c1d1b93!2sAstana!5e0!3m2!1skk!2skz!4v1" allowfullscreen loading="lazy"></iframe>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+<div class="cta-inner reveal">
+<h2>Бірінші кеңес — <em>тегін</em></h2>
+<p>Тіс ауруы ертеңге қалмасын. Бүгін жазылыңыз — дәрігерлеріміз сізді күтеді.</p>
+<div class="cta-btns">
+<a href="https://wa.me/77001234567?text=Сәлем!%20Тегін%20кеңеске%20жазылғым%20келеді" class="btn btn-gold">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+Тегін кеңеске жазылу
+</a>
+<a href="tel:+77001234567" class="btn btn-outline">📞 +7 700 123 45 67</a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="#" class="logo"><div class="logo-mark">D</div><div class="logo-text">Dental<span>Pro</span></div></a>
+<p>Астанадағы заманауи стоматологиялық клиника. Сіздің сау күлкіңіз — біздің мақтанышымыз.</p>
+</div>
+<div class="footer-col">
+<h4>Қызметтер</h4>
+<a href="#services">Тіс емдеу</a>
+<a href="#services">Имплантация</a>
+<a href="#services">Ортодонтия</a>
+<a href="#services">Эстетика</a>
+</div>
+<div class="footer-col">
+<h4>Клиника</h4>
+<a href="#staff">Дәрігерлер</a>
+<a href="#prices">Бағалар</a>
+<a href="#reviews">Пікірлер</a>
+<a href="#contact">Байланыс</a>
+</div>
+<div class="footer-col">
+<h4>Байланыс</h4>
+<a href="tel:+77001234567">+7 700 123 45 67</a>
+<a href="https://wa.me/77001234567">WhatsApp</a>
+<a href="#">Instagram</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2025 DentalPro. Барлық құқықтар қорғалған.</span>
+<span>Әзірлеген: Web Studio</span>
+</div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/77001234567?text=Сәлем!%20Жазылғым%20келеді" class="wa" id="waFloat">
+<span class="wa-label">WhatsApp жазу</span>
+<span class="wa-btn">
+<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</span>
+</a>
+
+<script>
+// Loader
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),1200));
+
+// Cursor
+const cur=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX-10+'px';cur.style.top=e.clientY-10+'px'});
+document.querySelectorAll('a,button,.srv-card,.staff-card,.price-category,.rev-card').forEach(el=>{
+el.addEventListener('mouseenter',()=>cur.style.transform='scale(2)');
+el.addEventListener('mouseleave',()=>cur.style.transform='scale(1)');
+});
+
+// Nav
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+
+// Mobile menu
+function toggleMob(){document.getElementById('mobMenu').classList.toggle('open')}
+
+// Reveal on scroll
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Price accordion
+function togglePrice(el){
+document.querySelectorAll('.price-category').forEach(c=>{if(c!==el)c.classList.remove('open')});
+el.classList.toggle('open');
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})});
+});
+</script>
+</body>
+</html>
